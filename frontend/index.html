@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SolvAI — Apna AI Professor</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- jsPDF for PDF export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Solv<span>AI</span></div>
+    <div class="nav-right">
+      <div class="lang-row">
+        <button class="lang-btn active" onclick="setLang('roman-urdu', this)" id="lang-urdu">اردو</button>
+        <button class="lang-btn" onclick="setLang('roman-hindi', this)" id="lang-hindi">हिंदी</button>
+        <button class="lang-btn" onclick="setLang('english', this)" id="lang-en">English</button>
+      </div>
+      <button class="dark-toggle" onclick="toggleDark()" id="dark-btn" title="Dark mode">🌙</button>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <h1 id="hero-title">Apna <span>AI Professor</span><br />hamesha available</h1>
+    <p id="hero-sub">YouTube link, photo, ya seedha question — AI step-by-step samjhayega</p>
+  </div>
+
+  <!-- Subject selector -->
+  <div class="subject-bar">
+    <button class="subj-btn active" onclick="setSubject('general', this)" id="subj-general">📚 General</button>
+    <button class="subj-btn" onclick="setSubject('math', this)" id="subj-math">🔢 Math</button>
+    <button class="subj-btn" onclick="setSubject('physics', this)" id="subj-physics">⚡ Physics</button>
+    <button class="subj-btn" onclick="setSubject('chemistry', this)" id="subj-chem">🧪 Chemistry</button>
+    <button class="subj-btn" onclick="setSubject('biology', this)" id="subj-bio">🧬 Biology</button>
+  </div>
+
+  <div class="main-card">
+    <div class="tabs">
+      <div class="tab active" onclick="setTab('yt', this)" id="tab-yt">▶ YouTube</div>
+      <div class="tab" onclick="setTab('direct', this)" id="tab-direct">✏️ Direct</div>
+      <div class="tab" onclick="setTab('photo', this)" id="tab-photo">📷 Photo</div>
+    </div>
+
+    <div class="input-area">
+      <div id="yt-section">
+        <input type="text" id="yt-link" placeholder="YouTube link paste karein..." />
+      </div>
+      <div id="direct-section" class="hidden"></div>
+      <div id="photo-section" class="hidden">
+        <div class="upload-row">
+          <div class="upload-box" onclick="document.getElementById('img-input').click()">
+            📁 <span id="upload-label">Question ki photo upload karein</span>
+            <div class="upload-sub" id="upload-sub">click karein ya drag karein</div>
+          </div>
+          <button class="camera-btn" onclick="document.getElementById('camera-input').click()" title="Camera se photo khaincho">
+            📷
+          </button>
+        </div>
+        <input type="file" id="img-input" accept="image/*" class="hidden" onchange="handleImage(this)" />
+        <input type="file" id="camera-input" accept="image/*" capture="environment" class="hidden" onchange="handleImage(this)" />
+        <img id="img-preview" class="img-preview hidden" />
+      </div>
+
+      <textarea id="question-box" rows="3" placeholder="Apna question yahan likhein..."></textarea>
+
+      <button class="solve-btn" id="solve-btn" onclick="solveQuestion()">
+        ✨ <span id="solve-btn-text">AI se samjhwao</span>
+      </button>
+    </div>
+
+    <div id="answer-section" class="hidden">
+      <div class="divider"></div>
+      <div class="answer-label" id="answer-label">🎓 AI Professor ka jawab</div>
+      <div id="steps-container"></div>
+
+      <!-- Action buttons row -->
+      <div class="action-row">
+        <!-- FIX 3: Single voice toggle button -->
+        <button class="action-btn voice-btn" id="voice-btn" onclick="toggleVoice()">
+          🔊 <span id="voice-btn-text">Suno</span>
+        </button>
+        <!-- Copy button -->
+        <button class="action-btn" id="copy-btn" onclick="copyAnswer()">
+          📋 <span id="copy-btn-text">Copy</span>
+        </button>
+        <!-- PDF download -->
+        <button class="action-btn" onclick="downloadPDF()">
+          📄 <span id="pdf-btn-text">PDF</span>
+        </button>
+        <!-- WhatsApp share -->
+        <button class="action-btn" onclick="shareWhatsApp()">
+          📤 <span id="share-btn-text">Share</span>
+        </button>
+      </div>
+
+      <div class="chat-section">
+        <div class="chat-header-row">
+  <div class="chat-label" id="chat-label">💬 Aur samajhna hai? Poochein</div>
+  <button class="clear-chat-btn" onclick="clearChat()">🗑 Clear</button>
+</div>
+        <div class="chat-messages" id="chat-messages"></div>
+        <div class="chat-input-row">
+          <input type="text" id="chat-input" placeholder="Kuch aur poochein..." onkeydown="if(event.key==='Enter') sendChat()" />
+          <button class="send-btn" onclick="sendChat()">➤</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
